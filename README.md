@@ -11,7 +11,7 @@ There's no stack, folder map or style guide here, because agents can read those 
 | --- | --- |
 | Branches | `<type>/<description>` naming, one branch per task, never on `main` |
 | Commits | Conventional Commits, small focused commits, no secrets |
-| Pull requests | What / Why / How to test / Notes, draft until ready, squash merge |
+| Pull requests | What / Why / How to test / Notes / before-after screenshots, draft until ready, squash merge |
 | Checks | Run tests at the end of a task, not after every edit; `wip` pauses them |
 | Ask first | Push, PR, merge, dependencies, schema, destructive commands |
 | Never | Force-push, skip hooks, commit to `main` |
