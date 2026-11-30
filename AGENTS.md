@@ -114,8 +114,7 @@ Shared rules come from [agents-md-template](https://github.com/stvdn/agents-md-t
     "Never", or add commands, URLs, or new fetch sources, and project rules that now duplicate or contradict
     a shared rule.
   - Wait for my approval before committing. This is an exception to "Don't ask first" in Pull requests.
-  - If "Project rules" is missing (older copies), first diff against the template, and suggest which
-    differences should move to "Project rules". Once I approve, add the section with them and continue as above.
+- If this repo has no "Project rules" heading, stop and ask me before replacing anything.
 
 ## Project rules
 
