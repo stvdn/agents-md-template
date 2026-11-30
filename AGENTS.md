@@ -42,7 +42,8 @@ These cover process and preferences that can't be inferred from the code.
 
      In a worktree, start each subagent in the worktree's folder and give it the branch name.
      Review tools may still read the main checkout, so check that each review covered that
-     branch's diff; if not, discard its results and review the worktree's diff directly.
+     branch's diff. If not, discard its results and re-run that review in a new subagent,
+     pointed at the branch's full diff against `main` from the worktree.
   3. Fix confirmed findings, then re-run the related checks.
   4. Commit the work, fixes included in the commits they belong to (see Commits).
   5. Push the branch and open the PR as a **draft**.
