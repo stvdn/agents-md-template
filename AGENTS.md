@@ -31,6 +31,9 @@ These cover process and preferences that can't be inferred from the code.
 
 ## Pull requests
 
+- At the start of every task, note the plan usage % (e.g. 5-hour and weekly limits) and the time,
+  so the PR can report the cost (Claude Code: the desktop app's usage data). If you can't read it, don't
+  ask or guess; leave the % out of **Usage** and say so.
 - Every finished task ends in a PR. Don't ask first; do these steps in order:
   1. Run checks (see Checks).
   2. Review all of the branch's changes against `main`, committed and uncommitted, in two
@@ -39,7 +42,8 @@ These cover process and preferences that can't be inferred from the code.
      - a security review (Claude Code: `/security-review`)
   3. Fix confirmed findings, then re-run the related checks.
   4. Commit the work, fixes included in the commits they belong to (see Commits).
-  5. Push the branch and open the PR as a **draft**.
+  5. Read the end usage % and token totals (so the reviews are counted), then push the branch and
+     open the PR as a **draft**.
   6. List review findings you didn't fix, and why, under **Notes**.
 - If I say I'm still working (or "wip"), don't commit, review, or open the PR yet.
 - Title follows the same Conventional Commits format.
@@ -48,6 +52,13 @@ These cover process and preferences that can't be inferred from the code.
   - **Why**: the problem or motivation
   - **How to test**: steps to verify
   - **Notes**: risks, follow-ups
+  - **Usage**: what the task cost, as numbers only (no tool or model names), when available:
+    - On a subscription plan, each limit's % at start and end, e.g. `5-hour: 19% → 34%, weekly: 3% → 5%`.
+    - Total tokens since the task started (input / output / cache write / cache read), subagents included.
+      In Claude Code, sum `message.usage` from the session transcript and its subagent transcripts for
+      entries after the start time, counting each message ID once.
+      Report totals only: no transcript paths, session IDs, or contents.
+    - Say if other sessions ran at the same time or a limit reset mid-task; either skews the %.
   - **Screenshots**: for visible changes (UI, output, docs rendering), add before/after images side by side when possible:
 
     | Before | After |
