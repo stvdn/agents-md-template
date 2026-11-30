@@ -52,11 +52,13 @@ These cover process and preferences that can't be inferred from the code.
   - **Why**: the problem or motivation
   - **How to test**: steps to verify
   - **Notes**: risks, follow-ups
-  - **Usage**: what the task cost, as numbers only (no tool or model names), when available:
+  - **Usage**: what the task cost, when available:
+    - Model ID(s) used, e.g. `Model: claude-opus-5-5` (each entry's `message.model` in the transcripts).
     - On a subscription plan, each limit's % at start and end, e.g. `5-hour: 19% → 34%, weekly: 3% → 5%`.
     - Total tokens since the task started (input / output / cache write / cache read), subagents included.
       In Claude Code, sum `message.usage` from the session transcript and its subagent transcripts for
-      entries after the start time, counting each message ID once.
+      entries after the start time, counting each message ID once. If more than one model ran, split the
+      totals by model.
       Report totals only: no transcript paths, session IDs, or contents.
     - Say if other sessions ran at the same time or a limit reset mid-task; either skews the %.
   - **Screenshots**: for visible changes (UI, output, docs rendering), add before/after images side by side when possible:
@@ -67,7 +69,7 @@ These cover process and preferences that can't be inferred from the code.
 - Keep PRs small; split if it's over ~400 lines of real changes.
 - Open as **draft** until checks pass and it's ready for review.
 - Link the related issue.
-- Don't reference AI agents or tools in the title or description.
+- Don't reference AI agents or tools in the title or description, except the model ID in **Usage**.
 - Prefer squash merge. Never merge without approval.
 
 ## Checks (tests, lint, typecheck)
