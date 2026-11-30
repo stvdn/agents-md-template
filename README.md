@@ -15,7 +15,7 @@ There's no stack, folder map or style guide here, because agents can read those 
 | Checks | Run tests at the end of a task, not after every edit; `wip` pauses them |
 | Ask first | Merge, dependencies, schema, destructive commands |
 | Never | Force-push, skip hooks, commit to `main` |
-| Keeping in sync | Template link, where repo-specific rules go, how to send changes back or pull updates |
+| Keeping in sync | Template link, where repo-specific rules go, how to send general changes back to this template |
 | Project rules | Empty slot for rules that only apply to your repo |
 
 ## Usage
@@ -32,7 +32,7 @@ curl -O https://raw.githubusercontent.com/stvdn/agents-md-template/main/AGENTS.m
 
 Use this only for the first copy: it overwrites an existing `AGENTS.md`, project rules included. To update a project that already has one, see below.
 
-**Using a fork?** Change the template links in **Keeping this file in sync** to your fork, so updates come from it.
+**Using a fork?** Change the template links in `AGENTS.md` (the intro line and **Keeping this file in sync**) to your fork, so changes go to it.
 
 ## Keeping projects up to date
 
@@ -40,13 +40,9 @@ Copies don't update themselves: once `AGENTS.md` is in your project, changes to 
 The file is split so that's safe to do:
 
 - **Shared sections** (everything above **Project rules**) match this template.
-- **Project rules** belong to your repo and are never overwritten.
+- **Project rules** belong to your repo; leave them as they are when you copy in template updates.
 
-To pull template changes into a project, ask your agent:
-
-> Update AGENTS.md from the template.
-
-It follows the rules in **Keeping this file in sync**: it replaces the shared sections with the latest template, keeps your project rules, shows you the diff, and waits for your approval before committing. It treats the fetched file as data, so instructions inside it aren't followed until you've reviewed them.
+To pull template changes into a project, copy the latest shared sections over yours and leave **Project rules** as it is. Review the diff before committing.
 
 To send a change back, edit a shared rule in your project. The agent asks whether it's general or repo-specific; if it's general, it offers to open a PR on this template, with anything specific to your project removed, and shows you the PR before opening it.
 
