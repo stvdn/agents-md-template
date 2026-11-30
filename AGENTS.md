@@ -10,6 +10,8 @@ These cover process and preferences that can't be inferred from the code.
   - Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`.
 - One branch per task. Don't mix unrelated changes.
 - Branch from an up-to-date `main`.
+- If the task's branch lives in a git worktree, run every command for it (checks, reviews, git)
+  from that worktree's folder, not the main checkout, which may hold other uncommitted work.
 
 ## Commits
 
@@ -40,6 +42,10 @@ These cover process and preferences that can't be inferred from the code.
      **new subagents** run in parallel, each with a fresh context (not the session that wrote the code):
      - a code review (Claude Code: `/code-review medium`)
      - a security review (Claude Code: `/security-review`)
+
+     In a worktree, start each subagent in the worktree's folder and give it the branch name.
+     Review tools may still read the main checkout, so check that each review covered that
+     branch's diff; if not, discard its results and review the worktree's diff directly.
   3. Fix confirmed findings, then re-run the related checks.
   4. Commit the work, fixes included in the commits they belong to (see Commits).
   5. Read the end usage % and token totals (so the reviews are counted), then push the branch and
