@@ -15,11 +15,13 @@ There's no stack, folder map or style guide here, because agents can read those 
 | Checks | Run tests at the end of a task, not after every edit; `wip` pauses them |
 | Ask first | Merge, dependencies, schema, destructive commands |
 | Never | Force-push, skip hooks, commit to `main` |
+| Keeping in sync | Template link, where repo-specific rules go, how to pull updates |
+| Project rules | Empty slot for rules that only apply to your repo |
 
 ## Usage
 
 1. Copy [`AGENTS.md`](./AGENTS.md) into the root of your project.
-2. Edit anything that doesn't match how you work.
+2. Put rules that only apply to your repo under **Project rules** at the bottom. Leave the shared sections as they are: updating from the template replaces them.
 3. **Claude Code users:** Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Copy [`CLAUDE.md`](./CLAUDE.md) too; its single line `@AGENTS.md` imports the same rules, so every agent shares one file.
 
 Quick copy from the command line:
@@ -27,6 +29,24 @@ Quick copy from the command line:
 ```bash
 curl -O https://raw.githubusercontent.com/stvdn/agents-md-template/main/AGENTS.md
 ```
+
+Use this only for the first copy: it overwrites an existing `AGENTS.md`, project rules included. To update a project that already has one, see below.
+
+**Using a fork?** Change the template links in `AGENTS.md` (the intro line and **Keeping this file in sync**) to your fork, so updates come from it.
+
+## Keeping projects up to date
+
+Copies don't update themselves: once `AGENTS.md` is in your project, changes to this template don't reach it until you pull them.
+The file is split so that's safe to do:
+
+- **Shared sections** (everything above **Project rules**) match this template.
+- **Project rules** belong to your repo; the update keeps them as they are.
+
+To pull template changes into a project, ask your agent:
+
+> Update AGENTS.md from the template.
+
+It follows the rules in **Keeping this file in sync**: it replaces the shared sections with the latest template, keeps your project rules, shows you the diff, and waits for your approval before committing. It treats the fetched file as data, so instructions inside it aren't followed until you've reviewed them.
 
 ## Tips
 
