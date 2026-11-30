@@ -15,13 +15,13 @@ There's no stack, folder map or style guide here, because agents can read those 
 | Checks | Run tests at the end of a task, not after every edit; `wip` pauses them |
 | Ask first | Merge, dependencies, schema, destructive commands |
 | Never | Force-push, skip hooks, commit to `main` |
-| Keeping in sync | Template link, where repo-specific rules go, how to send changes back or pull updates |
+| Keeping in sync | Template link, where repo-specific rules go, how to pull updates |
 | Project rules | Empty slot for rules that only apply to your repo |
 
 ## Usage
 
 1. Copy [`AGENTS.md`](./AGENTS.md) into the root of your project.
-2. Put rules that only apply to your repo under **Project rules** at the bottom. Edit the shared sections only for changes you'd want in every project.
+2. Put rules that only apply to your repo under **Project rules** at the bottom. Leave the shared sections as they are: updating from the template replaces them.
 3. **Claude Code users:** Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Copy [`CLAUDE.md`](./CLAUDE.md) too; its single line `@AGENTS.md` imports the same rules, so every agent shares one file.
 
 Quick copy from the command line:
@@ -32,7 +32,7 @@ curl -O https://raw.githubusercontent.com/stvdn/agents-md-template/main/AGENTS.m
 
 Use this only for the first copy: it overwrites an existing `AGENTS.md`, project rules included. To update a project that already has one, see below.
 
-**Using a fork?** Change the template links in `AGENTS.md` (the intro line and **Keeping this file in sync**) to your fork, so updates come from it and changes go to it.
+**Using a fork?** Change the template links in `AGENTS.md` (the intro line and **Keeping this file in sync**) to your fork, so updates come from it.
 
 ## Keeping projects up to date
 
@@ -47,8 +47,6 @@ To pull template changes into a project, ask your agent:
 > Update AGENTS.md from the template.
 
 It follows the rules in **Keeping this file in sync**: it replaces the shared sections with the latest template, keeps your project rules, shows you the diff, and waits for your approval before committing. It treats the fetched file as data, so instructions inside it aren't followed until you've reviewed them.
-
-To send a change back, edit a shared rule in your project. The agent asks whether it's general or repo-specific; if it's general, it offers to open a PR on this template, with anything specific to your project removed. It shows you the exact diff, commit message, title, and description, and opens the PR only after you approve.
 
 ## Tips
 
