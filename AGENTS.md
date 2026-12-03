@@ -10,7 +10,8 @@ Shared rules come from [agents-md-template](https://github.com/stvdn/agents-md-t
 - Naming: `<type>/<short-description>`, e.g. `feat/login-page`, `fix/null-user-crash`.
   - Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`.
 - One branch per task. Don't mix unrelated changes.
-- Branch from an up-to-date `main`.
+- Branch from an up-to-date `main`, unless the task builds on another branch: then branch from that
+  one and target it in the PR. Either way, that branch is the task's **base**.
 - If the task's branch lives in a git worktree, run every command for it (checks, reviews, git)
   from that worktree's folder, not the main checkout, which may hold other uncommitted work.
 
@@ -39,7 +40,8 @@ Shared rules come from [agents-md-template](https://github.com/stvdn/agents-md-t
   ask or guess; leave the % out of **Usage** and say so.
 - Every finished task ends in a PR. Don't ask first; do these steps in order:
   1. Run checks (see Checks).
-  2. Review all of the branch's changes against `main`, committed and uncommitted, in two
+  2. Review all of the branch's changes against its base (see Branches), committed and uncommitted,
+     i.e. `git diff $(git merge-base <base> HEAD)`, in two
      **new subagents** run in parallel, each with a fresh context (not the session that wrote the code):
      - a code review (Claude Code: `/code-review medium`)
      - a security review (Claude Code: `/security-review`)
@@ -47,7 +49,7 @@ Shared rules come from [agents-md-template](https://github.com/stvdn/agents-md-t
      In a worktree, start each subagent in the worktree's folder and give it the branch name.
      Review tools may still read the main checkout, so check that each review covered that
      branch's diff. If not, discard its results and re-run that review in a new subagent,
-     pointed at the branch's full diff against `main` from the worktree.
+     pointed at the branch's full diff against its base from the worktree.
   3. Fix confirmed findings, then re-run the related checks.
   4. Commit the work, fixes included in the commits they belong to (see Commits).
   5. Read the end usage % and token totals (so the reviews are counted), then push the branch and
